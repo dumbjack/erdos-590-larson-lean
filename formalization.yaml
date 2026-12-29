@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: 'Erdős Problem 590: Larson''s Partition Theorem for ω^ω'
+  description: 'A Lean 4 formalization of Milner and Larson''s ordinal partition theorem
+    ω^ω → (ω^ω, m)² for all finite m (Erdős Problem #590).'
+  authors:
+  - 洪浩淼 (Hong Haomiao)
+  license: Apache-2.0
+  responsible_maintainers:
+  - 洪浩淼 (Hong Haomiao)
+classification:
+  arxiv:
+  - math.LO
+  - math.CO
+  msc2020:
+  - 03E02
+  - 03E10
+  - 05D10
+sources:
+- title: 'A short proof of a partition theorem for the ordinal ω^ω'
+  authors:
+  - Jean A. Larson
+  location: 'Annals of Mathematical Logic, Vol. 6, Issue 2 (1973), pp. 129-145, DOI: 10.1016/0003-4843(73)90006-5'
+  type: paper
+  relationship: formalizes
+  note: 'Proves Milner''s ordinal partition theorem ω^ω → (ω^ω, m)² for all finite m via Nash-Williams partition theorem, finite-exponent Erdős-Milner theorem, interaction schemes, and Larson''s Lemmas 3.6-3.8.'
+- title: google-deepmind/formal-conjectures (FormalConjectures/ErdosProblems/590.lean)
+  location: https://github.com/google-deepmind/formal-conjectures/blob/76f286544b817c59272a68fb4486470e08c4ffa2/FormalConjectures/ErdosProblems/590.lean
+  type: other
+  relationship: adapts
+  note: 'Source of target statement(s): Erdos590.erdos_590.variants.finite_cardinal.'
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-conjectures/blob/76f286544b817c59272a68fb4486470e08c4ffa2/FormalConjectures/ErdosProblems/590.lean
+  relationship: adapts
+  note: Adapted Erdos590.erdos_590.variants.finite_cardinal from upstream commit 76f286544b817c59272a68fb4486470e08c4ffa2.
+status:
+  scope: Lean 4 formalization by Gemini Neon of Erdos590.erdos_590.variants.finite_cardinal
+    from google-deepmind/formal-conjectures (0 sorry in Solution.lean and all helper
+    modules; Challenge.lean intentionally retains the sorry placeholder for comparator
+    statement verification).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+build:
+  lean_toolchain: leanprover/lean4:v4.36.0
+  mathlib_rev: fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+  command: lake build Challenge Solution
+automation:
+  methods:
+  - method: agent
+    models:
+    - Gemini Neon
+    framework: Lean 4 proof development
+    tool_setup: Lean 4, Mathlib and Lake
+  notes: Hong Haomiao directed the project, established the research selection criteria,
+    coordinated the AI-assisted workflow, and maintains the repository. Gemini Neon
+    generated and refined the Lean formalization and assisted with verification under
+    human direction.
+review:
+  status: agent-reviewed
+  notes: Mechanically checked via Lake build, standalone lean -o re-compilation, axiom
+    checks, and two-way upstream/pp.all alignment checks. No independent human review
+    of the mathematical proof is claimed.
+alignment:
+  namespace: Erdos590
+  statements:
+  - name: erdos_590.variants.finite_cardinal
+    status: exact
+    note: Exact match verified against FormalConjectures/ErdosProblems/590.lean at
+      commit 76f286544b817c59272a68fb4486470e08c4ffa2.
