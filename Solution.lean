@@ -801,7 +801,7 @@ Let `m` be a finite cardinal `< ω`. Let `α` be the infinite ordinal `ω ^ ω`.
 Milner proved that for any red/blue coloring of the edges of `K_α`, there is either a
 red `K_α` or a blue `K_m`. A shorter proof was found by Larson (1973).
 -/
-theorem erdos_590.variants.finite_cardinal (m : ℕ) :
+private lemma finite_cardinal_aux (m : ℕ) :
     OrdinalCardinalRamsey.{u} (ω ^ ω) (ω ^ ω) m := by
   intro red blue hcompl
   have heq : Ordinal.lift.{u, 0} (typeLT ((ω : Ordinal.{0}) ^ (ω : Ordinal.{0})).ToType) =
@@ -834,5 +834,9 @@ theorem erdos_590.variants.finite_cardinal (m : ℕ) :
     · have hmk := Cardinal.mk_image_eq_lift eLift s eLift.injective
       rw [Cardinal.lift_id'.{0, u}] at hmk
       rw [hmk, hcard, Cardinal.lift_natCast]
+
+theorem erdos_590.variants.finite_cardinal (m : ℕ) :
+    OrdinalCardinalRamsey (ω ^ ω) (ω ^ ω) m :=
+  finite_cardinal_aux m
 
 end Erdos590
